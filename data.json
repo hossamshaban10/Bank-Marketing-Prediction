@@ -1,0 +1,338 @@
+{
+ "source": {
+  "name": "UCI Machine Learning Repository - Bank Marketing Data Set",
+  "citation": "Moro, Cortez & Rita (2014)",
+  "url": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+  "file": "bank-full.csv",
+  "separator": ";",
+  "period": "Portuguese retail bank campaigns, 2008-2010"
+ },
+ "dataset": {
+  "rows": 45211,
+  "n_features": 16,
+  "duplicates_removed": 0,
+  "missing_values": 0,
+  "target_counts": {
+   "no": 39922,
+   "yes": 5289
+  },
+  "target_pct": {
+   "no": 88.3,
+   "yes": 11.7
+  }
+ },
+ "split": {
+  "train": 36168,
+  "test": 9043,
+  "features_after_ohe": 50
+ },
+ "imbalance_ratio": 7.55,
+ "eda": {
+  "unknown_pct": {
+   "poutcome": 81.75,
+   "contact": 28.8,
+   "education": 4.11,
+   "job": 0.64
+  },
+  "outliers": [
+   {
+    "feature": "age",
+    "pct": 1.08
+   },
+   {
+    "feature": "balance",
+    "pct": 10.46
+   },
+   {
+    "feature": "day",
+    "pct": 0.0
+   },
+   {
+    "feature": "duration",
+    "pct": 7.16
+   },
+   {
+    "feature": "campaign",
+    "pct": 6.78
+   },
+   {
+    "feature": "pdays",
+    "pct": 18.26
+   },
+   {
+    "feature": "previous",
+    "pct": 18.26
+   }
+  ],
+  "describe_num": {
+   "age": {
+    "mean": 40.94,
+    "median": 39.0,
+    "min": 18.0,
+    "max": 95.0,
+    "std": 10.62
+   },
+   "balance": {
+    "mean": 1362.27,
+    "median": 448.0,
+    "min": -8019.0,
+    "max": 102127.0,
+    "std": 3044.77
+   },
+   "day": {
+    "mean": 15.81,
+    "median": 16.0,
+    "min": 1.0,
+    "max": 31.0,
+    "std": 8.32
+   },
+   "duration": {
+    "mean": 258.16,
+    "median": 180.0,
+    "min": 0.0,
+    "max": 4918.0,
+    "std": 257.53
+   },
+   "campaign": {
+    "mean": 2.76,
+    "median": 2.0,
+    "min": 1.0,
+    "max": 63.0,
+    "std": 3.1
+   },
+   "pdays": {
+    "mean": 40.2,
+    "median": -1.0,
+    "min": -1.0,
+    "max": 871.0,
+    "std": 100.13
+   },
+   "previous": {
+    "mean": 0.58,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 275.0,
+    "std": 2.3
+   }
+  },
+  "corr_pairs": [
+   [
+    "pdays",
+    "previous",
+    0.455
+   ]
+  ],
+  "pdays_minus1_pct": 81.74,
+  "duration_mean_yes": 537.3,
+  "duration_mean_no": 221.2,
+  "balance_neg_pct": 8.33,
+  "rate_highlights": [
+   {
+    "feature": "poutcome",
+    "category": "success",
+    "rate": 64.73
+   },
+   {
+    "feature": "poutcome",
+    "category": "failure",
+    "rate": 12.61
+   },
+   {
+    "feature": "poutcome",
+    "category": "unknown",
+    "rate": 9.16
+   },
+   {
+    "feature": "month",
+    "category": "mar",
+    "rate": 51.99
+   },
+   {
+    "feature": "month",
+    "category": "dec",
+    "rate": 46.73
+   },
+   {
+    "feature": "month",
+    "category": "may",
+    "rate": 6.72
+   },
+   {
+    "feature": "job",
+    "category": "student",
+    "rate": 28.68
+   },
+   {
+    "feature": "job",
+    "category": "retired",
+    "rate": 22.79
+   },
+   {
+    "feature": "job",
+    "category": "blue-collar",
+    "rate": 7.27
+   },
+   {
+    "feature": "contact",
+    "category": "cellular",
+    "rate": 14.92
+   },
+   {
+    "feature": "contact",
+    "category": "unknown",
+    "rate": 4.07
+   },
+   {
+    "feature": "housing",
+    "category": "no",
+    "rate": 16.7
+   },
+   {
+    "feature": "housing",
+    "category": "yes",
+    "rate": 7.7
+   }
+  ]
+ },
+ "imbalance": [
+  {
+   "Model": "Logistic Regression - no handling",
+   "Accuracy": 0.8933,
+   "Precision": 0.6632,
+   "Recall": 0.1786,
+   "F1-score": 0.2815,
+   "ROC-AUC": 0.7717
+  },
+  {
+   "Model": "Logistic Regression - class_weight=balanced",
+   "Accuracy": 0.7548,
+   "Precision": 0.2662,
+   "Recall": 0.6238,
+   "F1-score": 0.3732,
+   "ROC-AUC": 0.7722
+  },
+  {
+   "Model": "Logistic Regression - SMOTE",
+   "Accuracy": 0.7467,
+   "Precision": 0.2606,
+   "Recall": 0.6342,
+   "F1-score": 0.3694,
+   "ROC-AUC": 0.7668
+  }
+ ],
+ "models": [
+  {
+   "Model": "Tuned Random Forest",
+   "Accuracy": 0.8596,
+   "Precision": 0.4211,
+   "Recall": 0.535,
+   "F1-score": 0.4713,
+   "ROC-AUC": 0.8032
+  },
+  {
+   "Model": "XGBoost",
+   "Accuracy": 0.8237,
+   "Precision": 0.3582,
+   "Recall": 0.6399,
+   "F1-score": 0.4593,
+   "ROC-AUC": 0.8033
+  },
+  {
+   "Model": "Logistic Regression",
+   "Accuracy": 0.7548,
+   "Precision": 0.2662,
+   "Recall": 0.6238,
+   "F1-score": 0.3732,
+   "ROC-AUC": 0.7722
+  },
+  {
+   "Model": "Random Forest",
+   "Accuracy": 0.8943,
+   "Precision": 0.6449,
+   "Recall": 0.2146,
+   "F1-score": 0.322,
+   "ROC-AUC": 0.7934
+  },
+  {
+   "Model": "Decision Tree",
+   "Accuracy": 0.8402,
+   "Precision": 0.3059,
+   "Recall": 0.2883,
+   "F1-score": 0.2968,
+   "ROC-AUC": 0.6008
+  }
+ ],
+ "best_model": "Tuned Random Forest",
+ "selected_threshold": 0.5400000000000001,
+ "threshold_metrics": [
+  {
+   "Setting": "threshold = 0.50 (default)",
+   "Precision": 0.4211,
+   "Recall": 0.535,
+   "F1-score": 0.4713,
+   "Accuracy": 0.8596
+  },
+  {
+   "Setting": "threshold = 0.54 (selected)",
+   "Precision": 0.4599,
+   "Recall": 0.4991,
+   "F1-score": 0.4787,
+   "Accuracy": 0.8728
+  }
+ ],
+ "confusion_matrix_at_threshold": [
+  [
+   7365,
+   620
+  ],
+  [
+   530,
+   528
+  ]
+ ],
+ "average_precision": 0.4525859639509201,
+ "rf_best_params": {
+  "classifier__n_estimators": "500",
+  "classifier__min_samples_split": "2",
+  "classifier__min_samples_leaf": "4",
+  "classifier__max_features": "sqrt",
+  "classifier__max_depth": "18"
+ },
+ "rf_cv_f1": 0.46814220189823935,
+ "top_features": {
+  "num__balance": 0.11117991561713492,
+  "num__age": 0.10066700138469031,
+  "num__day": 0.08888708599387087,
+  "cat__poutcome_success": 0.07132536475303115,
+  "cat__contact_unknown": 0.05404459448512247,
+  "num__pdays": 0.05374706152872457,
+  "num__campaign": 0.05062512074096577,
+  "cat__housing_no": 0.0340976536070637,
+  "cat__contact_cellular": 0.03125735544431543,
+  "num__previous": 0.03107529285143822,
+  "cat__housing_yes": 0.02986530594297968,
+  "cat__poutcome_unknown": 0.021143423848815263,
+  "cat__month_may": 0.01679182922022546,
+  "cat__month_aug": 0.016662530555603884,
+  "cat__marital_married": 0.01625163614542456
+ },
+ "demo_model": {
+  "light_model_metrics_at_0.54": {
+   "accuracy": 0.8734,
+   "precision": 0.4619,
+   "recall": 0.4981,
+   "f1": 0.4793,
+   "roc_auc": 0.8017
+  },
+  "confusion_matrix_at_0.54": [
+   [
+    7371,
+    614
+   ],
+   [
+    531,
+    527
+   ]
+  ]
+ }
+}

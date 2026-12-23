@@ -1,0 +1,4 @@
+{
+  "threshold": 0.54,
+  "model": "Random Forest (tuned, 100 trees)"
+}
