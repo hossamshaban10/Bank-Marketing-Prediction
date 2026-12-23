@@ -23,6 +23,9 @@ if not DATA_FILE.exists():
 
 DATA = json.loads(DATA_FILE.read_text(encoding="utf-8"))
 ASSETS = BASE / "assets"
+if not ASSETS.is_dir():
+    # Images may sit flat next to this file (repo upload) instead of inside assets/.
+    ASSETS = BASE
 
 MODEL_CANDIDATES = ["bank_marketing_model.pkl", "bank_marketing_best_model.joblib",
                     "bank_marketing_best_model.pkl"]
